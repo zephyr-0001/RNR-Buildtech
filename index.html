@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>RNR BUILDTECH | Company Profile</title><link rel="icon" href="./mark.png"><link rel="stylesheet" href="./style.css"></head>
+<body><header><a href="#home" class="logo"><img src="./mark.png" alt=""><span>RNR <strong>BUILDTECH</strong></span></a>
+<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#progress">Progress</a><a href="#contact">Contact</a></nav><a class="btn navy" href="mailto:rnrbuildtech@outlook.com?subject=Project%20enquiry">Enquire</a><button class="mobile" aria-label="Toggle menu" aria-expanded="false">☰</button></header>
+<main id="home"><section class="hero"><small>Bengaluru, Karnataka</small>
+<h1>Thoughtful design<span>.</span><br>Mindful construction<span>.</span></h1>
+<p>RNR BUILDTECH builds factories, warehouses and industrial infrastructure across Karnataka.</p>
+<div class="row"><a class="btn orange" href="#projects">View projects</a><a class="btn outline" href="#contact">Get in touch</a></div></section>
+<section id="services"><small>What we do</small><h2>Our services</h2><div class="grid">
+<article><svg viewBox="0 0 24 24"><path d="M2 21V7L12 3L22 7V21ZM6 21V10H18V21M6 14H18M6 17H18"/></svg><h3>Industrial buildings</h3><p>Factories and warehouses, from foundations and RCC frames to mezzanines and industrial floors.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M2 4H22V11H2ZM2 11L7 4L12 11L17 4L22 11M4 11V21M20 11V21M2 21H6M18 21H22"/></svg><h3>Structural steel</h3><p>Fabrication and erection of steel frames, trusses, purlins, roof sheets and wall cladding.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M2 16H22V19H2ZM4 16Q4 7 10 7M14 7Q20 7 20 16M10 12V5H14V12"/></svg><h3>Site development</h3><p>Earthwork, internal roads, drainage, compound walls and loading areas.</p></article></div></section>
+<section id="projects"><div><small>Featured project</small><h2>Lakshmaiah Factory</h2><p>Doddaballapura</p><p>The proposed 65,000 sq ft warehouse sits on two acres. The layout combines a raised loading platform, a mezzanine and a circulation route around the building.</p><div class="row"><button class="navy" data-side="north">North view</button><button class="light" data-side="south">South view</button></div></div>
+<button class="photo" aria-label="Enlarge project view"><img src="./north-view.webp" alt="North concept view"></button></section>
+<section id="progress"><small>Doddaballapura · Earthworks</small><h2>Work in Progress</h2><div class="site-media"><figure id="walkthrough"><video playsinline controls preload="none" poster="./progress/walkthrough.jpg" aria-label="Doddaballapura earthworks site walkthrough with instrumental music" src="./progress/walkthrough.mp4"></video><figcaption>Site walkthrough <span>2:27</span></figcaption></figure><div class="gallery"><button><img loading="lazy" src="./progress/1.webp" alt="Stockpiled soil along the compound wall"></button><button><img loading="lazy" src="./progress/2.webp" alt="Earthwork beside the boundary wall"></button><button><img loading="lazy" src="./progress/3.webp" alt="Site approach with road sign redacted"></button><button><img loading="lazy" src="./progress/4.webp" alt="Tipper unloading soil beside a backhoe loader"></button><button><img loading="lazy" src="./progress/5.webp" alt="Backhoe loader and tipper on site"></button><button><img loading="lazy" src="./progress/6.webp" alt="Site entrance and soil stockpiles"></button><button><img loading="lazy" src="./progress/7.webp" alt="Cleared ground at the site perimeter"></button></div></div></section><section id="contact"><div><small>Contact</small><h2>Discuss your project</h2><p>Share your site location, built-up area and scope of work.</p></div><div><a href="mailto:rnrbuildtech@outlook.com?subject=Project%20enquiry">rnrbuildtech@outlook.com</a><p>Vijayanagar, Bengaluru</p></div></section>
+</main><dialog><button aria-label="Close">✕</button><img alt="Project view"><div id="controls" hidden><button id="prev">Previous</button><output aria-live="polite"></output><button id="next">Next</button></div></dialog>
+<script>
+const $=x=>document.querySelector(x),menu=$('.mobile'),nav=$('nav'),photo=$('.photo img'),modal=$('dialog')
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'}
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+nav.onclick=()=>toggle(false)
+function active(){let id=innerHeight+scrollY>=document.body.scrollHeight-4?'contact':['progress','projects','services','home'].find(i=>$('#'+i).getBoundingClientRect().top<150);for(const a of nav.children)a.classList.toggle('current',a.hash==='#'+id)}
+addEventListener('scroll',active);active()
+for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>{photo.src='./'+b.dataset.side+'-view.webp';photo.alt=b.textContent;for(const x of b.parentNode.children)x.className=x===b?'navy':'light'}
+
+const pictures=[...document.querySelectorAll('.gallery img')],controls=$('#controls'),large=$('dialog img')
+let current=0
+function showPhoto(i=null){
+ current=(i+pictures.length)%pictures.length
+ controls.hidden=i===null
+ const img=controls.hidden?photo:pictures[current]
+ large.src=img.src;large.alt=img.alt
+ $('output').textContent=(current+1)+' / '+pictures.length
+ if(!modal.open)modal.showModal()
+}
+$('.photo').onclick=()=>showPhoto()
+pictures.forEach((img,i)=>img.parentNode.onclick=()=>showPhoto(i))
+$('#prev').onclick=()=>showPhoto(current-1)
+$('#next').onclick=()=>showPhoto(current+1)
+modal.onclick=e=>{if(e.target===modal||e.target.closest('[aria-label="Close"]')||e.target===large)modal.close()}
+modal.onkeydown=e=>{if(!controls.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))showPhoto(current+(e.key==='ArrowRight'?1:-1))}
+</script></body></html>
