@@ -1,0 +1,78 @@
+name: Build and deploy RNR website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rnr-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and check the public website
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/progress
+          cp index.html style.css mark.png north-view.webp south-view.webp LICENSE _site/
+          cp progress/{1,2,3,4,5,6,7}.webp progress/walkthrough.{jpg,mp4} _site/progress/
+          touch _site/.nojekyll
+          grep -Fq 'RNR BUILDTECH | Company Profile' _site/index.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path("_site").resolve()
+
+          class AssetCheck(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key not in {"href", "src", "poster"} or not value:
+                          continue
+                      url = urlsplit(value)
+                      if url.scheme or url.netloc or not url.path:
+                          continue
+                      assert not url.path.startswith("/"), f"Use a relative URL: {value}"
+                      asset = (root / unquote(url.path)).resolve()
+                      assert asset.is_relative_to(root) and asset.is_file(), f"Missing website file: {value}"
+
+          AssetCheck().feed((root / "index.html").read_text(encoding="utf-8"))
+          for p in root.rglob("*"):
+              if p.is_file() and p.name != ".nojekyll":
+                  assert p.stat().st_size > 0, f"Empty website file: {p}"
+          with (root / "progress/walkthrough.mp4").open("rb") as f:
+              assert f.read(8)[4:8] == b"ftyp", "Walkthrough is not an MP4"
+          PY
+      - name: Upload the checked site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
