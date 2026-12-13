@@ -1,6 +1,9 @@
 name: Import the existing public RNR website
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-public-site.yml']
 permissions:
   contents: write
 concurrency: rnr-site-import
@@ -16,9 +19,9 @@ jobs:
           set -euo pipefail
           mkdir -p progress
           origin=https://rnr.buildzen.in
-          curl --fail --silent --show-error --retry 3 --max-time 90 "$origin/" -o index.html
+          curl --fail --silent --show-error --retry 3 --max-time 90 "$origin/?migration=github" -o index.html
           for f in style.css mark.png north-view.webp south-view.webp progress/{1,2,3,4,5,6,7}.webp progress/walkthrough.{jpg,mp4}; do
-            curl --fail --silent --show-error --retry 3 --max-time 90 "$origin/$f" -o "$f"
+            curl --fail --silent --show-error --retry 3 --max-time 90 "$origin/$f?migration=github" -o "$f"
             test -s "$f"
           done
           python - <<'PY'
