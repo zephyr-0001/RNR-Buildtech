@@ -15,3 +15,6 @@
 
 /* Shared brand typography; the existing logo wordmark is unchanged. */
 h1,h2,h3,h4,h5,h6{font-family:Montserrat,'Segoe UI',Arial,sans-serif}
+
+/* Site photo log: preserve the original gallery and walkthrough layout. */
+.progress-log{margin-top:48px;padding-top:30px;border-top:1px solid #d2dce5}.progress-log h3{margin:12px 0}.progress-log p{margin:0 0 22px}.gallery.progress-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.gallery.progress-gallery button,.gallery.progress-gallery button:nth-child(n){grid-column:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;background:#f3f6f9;border:1px solid #e5edf4;border-radius:6px;padding:0;overflow:hidden;min-width:0}.gallery.progress-gallery button:nth-child(n) img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.progress-gallery button span{display:block;padding:10px 12px;font-size:.85rem;font-weight:600}.progress-gallery button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}@media(max-width:850px){.gallery.progress-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.progress-gallery button span{font-size:.78rem;padding:8px}.progress-log{margin-top:32px}}
